@@ -31,32 +31,39 @@
 安装 Python 3.9+（[python.org](https://www.python.org/downloads/)），安装时**勾选 “Add python.exe to PATH”**。
 > 不要只用微软商店里的 Python 占位别名；本工具的启动器会自动跳过 0 字节的商店占位 `python.exe`。
 
-### 2. 获取关卡数据（二选一）
+### 2. 获取程序与关卡数据
 
-- **方式 A：下载 Release 完整数据包（推荐，开箱即用）**
+本仓库与 Release 提供的是**选关器程序 + 16516 关文字元数据**（约 5MB），**不含** `.3ds` 关卡本体与封面图片
+（二者合计约 4.44GB，受 GitHub 单文件 / 仓库体积限制以及玩家关卡版权因素，暂未作为 Release 分卷提供）。
+要看到真实封面并把关卡复制到文件夹，你还需要自己的 `3DS关卡库`（内含 `封面/` 与 `01_简单/ … 05_未评级/`），
+可按 [tools/README.md](tools/README.md) 从 SMMDB 备份自行生成，或关注后续数据包 / 网盘分发。
 
-  到 [Releases](../../releases) 下载分卷压缩包（`.3ds` 关卡 + 封面，按难度分卷，每个小于 2GB），
-  解压后得到一个 `3DS关卡库` 文件夹，结构如下：
+- **方式 A：下载 Release 程序包（推荐普通用户）**
+
+  到 [Releases](https://github.com/maxwall-0125/smm3ds-course-picker/releases) 下载
+  `SMM3DS选关器_v1.0.0_程序包.zip`，解压后得到：
 
   ```
   3DS关卡库/
-  ├─ 选关器/
-  │  ├─ 启动选关器.bat      ← 双击这个
-  │  ├─ picker_server.py
-  │  ├─ 选关器.html
-  │  └─ 选关数据.json
-  ├─ 封面/                  16168 张 <关卡ID>.jpg
-  ├─ 01_简单/ … 05_未评级/   全部 .3ds 关卡
-  └─ 关卡总清单.csv
+  └─ 选关器/
+     ├─ 启动选关器.bat      ← 双击这个
+     ├─ picker_server.py
+     ├─ 选关器.html
+     ├─ 选关数据.json       16516 关元数据
+     ├─ README.md
+     └─ 使用说明.md
   ```
 
-- **方式 B：只克隆本仓库，自备关卡库**
+  把这个 `选关器` 文件夹放进你已有的 `3DS关卡库`（与 `封面/`、`01_简单/…` 同级）；
+  或者把你已有的 `封面/`、`01_简单/…` 放进解压出的 `3DS关卡库`，再双击启动。
+
+- **方式 B：克隆本仓库**
 
   ```bash
-  git clone https://github.com/<你的用户名>/smm3ds-course-picker.git
+  git clone https://github.com/maxwall-0125/smm3ds-course-picker.git
   ```
 
-  然后把本仓库的 `picker_server.py`、`选关器.html`、`选关数据.json`、`启动选关器.bat`
+  然后把 `picker_server.py`、`选关器.html`、`选关数据.json`、`启动选关器.bat`
   放进你的 `3DS关卡库/选关器/` 目录（与 `封面/`、`01_简单/…` 同级），或设置环境变量
   `SMM_LIB_DIR` 指向关卡库根目录。
 
