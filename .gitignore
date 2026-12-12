@@ -1,0 +1,33 @@
+# ---- 大体积关卡数据 / 封面（通过 GitHub Release 分卷分发，不进 git）----
+*.3ds
+*.3DS
+封面/
+thumbs/
+covers/
+01_简单/
+02_普通/
+03_困难/
+04_极难/
+05_未评级/
+3DS关卡库/
+交付包/
+待导入_选中关卡/
+_旧命名重复文件/
+
+# ---- 运行时产物 / 日志 / 缓存 ----
+启动日志.txt
+*.log
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
+
+# ---- 历史备份 / 本地临时文件 ----
+历史版本_*/
+*.bak
+*.zip
+*.7z
+*.rar
+node_modules/
+protobuf缓存/
